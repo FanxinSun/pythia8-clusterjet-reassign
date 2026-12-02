@@ -1,0 +1,9 @@
+# Grid A: failing events by momentum band, all multiplicities together
+# source: CJ-4, runs/CJ-4/cj4-tables.out, section '## P3', blocks N=2 to N=8
+# note: momentum bands in GeV: 1 [0.05, 0.3], 2 [0.3, 0.8], 3 [0.4, 1.2], 4 [1, 5], 5 [5, 45]
+band	range_GeV	N=2	N=3	N=4	N=5	N=6	N=8	all
+1	0.05-0.3	3	62	152	355	921	1848	3341
+2	0.3-0.8	12	145	835	2862	5585	11330	20769
+3	0.4-1.2	4	40	353	1681	4958	19161	26197
+4	1-5	0	0	0	0	1	11	12
+5	5-45	0	0	0	0	0	0	0

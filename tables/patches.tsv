@@ -1,0 +1,29 @@
+# Each proposed patch against unmodified 8.318, per grid and compiler
+# source: CJ-6, row 'TOTAL-<grid>, -, all' of build/out/CJ-6/cj64.cmp.fix.{A,B,C,M,D,E}.out; build/out/CJ-6/cj67.cmp.fix.{A,B,C,M,D,E}.out; build/out/CJ-6/cj6n.cmp.clang.{A,B,C,M,D,E}.out; build/out/CJ-6/cj6n.cmp.gcc.{A,B,C,M,D,E}.out
+# note: compared: events that return on the unmodified build and on the patched one; unmodified_no_return: events that do not return on the unmodified build (the read or the loop) and return on the patched one
+# note: under g++ grid D lacks its two cells whose directions coincide only to rounding (D-dirs-p0, D-dirs-p1); they are compared seed by seed in patches-two-cells-guards.tsv and patches-two-cells-minimal.tsv
+patch	compiler	grid	compared	same	hash_differs	class_differs	both_false	unmodified_no_return
+guards	clang	A	7149681	7149681	0	0	0	50319
+guards	clang	B	14395980	14395980	0	0	0	4020
+guards	clang	C	4320000	4320000	0	0	0	0
+guards	clang	M	2152357	2152357	0	0	0	7643
+guards	clang	D	126089	126043	44	2	0	33913
+guards	clang	E	10799985	10799889	0	0	96	15
+guards	g++	A	7149681	7149681	0	0	0	50319
+guards	g++	B	14395980	14395980	0	0	0	4020
+guards	g++	C	4320000	4320000	0	0	0	0
+guards	g++	M	2152357	2152357	0	0	0	7643
+guards	g++	D	120000	120000	0	0	0	40002
+guards	g++	E	10799985	10799889	0	0	96	15
+minimal	clang	A	7149681	7149681	0	0	0	50319
+minimal	clang	B	14395980	14395980	0	0	0	4020
+minimal	clang	C	4320000	4320000	0	0	0	0
+minimal	clang	M	2152357	2152357	0	0	0	7643
+minimal	clang	D	126089	126089	0	0	0	33913
+minimal	clang	E	10799985	10799889	0	0	96	15
+minimal	g++	A	7149681	7149681	0	0	0	50319
+minimal	g++	B	14395980	14395980	0	0	0	4020
+minimal	g++	C	4320000	4320000	0	0	0	0
+minimal	g++	M	2152357	2152357	0	0	0	7643
+minimal	g++	D	120000	120000	0	0	0	40002
+minimal	g++	E	10799985	10799889	0	0	96	15

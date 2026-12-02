@@ -1,0 +1,5 @@
+# build: plain; command: ./mymain01 1; exit status: 3
+# standard output:
+case 1: ClusterJet("Lund", 1, 2, preclustering 1, reassignment 1).analyze(event, 0., 2.5, 4, 4)
+# standard error:
+case 1: analyze did not return within 10 s

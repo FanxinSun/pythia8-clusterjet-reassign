@@ -1,0 +1,71 @@
+--- a/include/Pythia8/Analysis.h
++++ b/include/Pythia8/Analysis.h
+@@ -240,7 +240,7 @@
+ 
+   // Member functions for some operations (for clarity).
+   void precluster();
+-  void reassign();
++  bool reassign();
+ 
+   // Outcome of analysis: ET-ordered list of jets.
+   vector<SingleClusterJet> jets;
+--- a/src/Analysis.cc
++++ b/src/Analysis.cc
+@@ -476,7 +476,7 @@
+   // Do preclustering if desired and possible.
+   if (doPrecluster && nParticles > nJetMin + 2) {
+     precluster();
+-    if (doReassign) reassign();
++    if (doReassign && !reassign()) return false;
+   }
+ 
+   // If no preclustering: each particle is a starting jet.
+@@ -528,7 +528,7 @@
+     if (particles[i].daughter == iEnd) particles[i].daughter = kMin;
+ 
+     // Do reassignments of particles to nearest jet if desired.
+-    if (doReassign) reassign();
++    if (doReassign && !reassign()) return false;
+   }
+ 
+   // Order jets in decreasing energy.
+@@ -619,7 +619,7 @@
+ 
+ // Reassign particles to nearest jet to correct misclustering.
+ 
+-void ClusterJet::reassign() {
++bool ClusterJet::reassign() {
+ 
+   // Reset clustered momenta.
+   for (int j = 0; j < int(jets.size()); ++j) {
+@@ -657,19 +657,28 @@
+     int jEmpty = -1;
+     for (int j = 0; j < int(jets.size()); ++j)
+       if (jets[j].multiplicity == 0) jEmpty = j;
+-    if (jEmpty == -1) return;
++    if (jEmpty == -1) return true;
+ 
+     // Find particle assigned to jet with largest distance to it.
++    // As in LUCLUS: take only from jets with several particles, else fail.
+     int iSplit = -1;
+     double dist2Max = 0.;
+     for (int i = 0; i < nParticles; ++i) {
+       int j = particles[i].daughter;
+       double dist2 = dist2Fun( measure, particles[i], jets[j]);
+-      if (dist2 > dist2Max) {
++      if (jets[j].multiplicity > 1 && dist2 > dist2Max) {
+         iSplit = i;
+         dist2Max = dist2;
+       }
+     }
++    if (iSplit == -1) {
++      if (nFew < TIMESTOPRINT) cout << " PYTHIA Error in "
++        << "ClusterJet::reassign: failed to reconstruct as requested" << endl;
++      ++nFew;
++      jets.resize(0);
++      distances.clear();
++      return false;
++    }
+ 
+     // Let this particle form new jet and subtract off from existing.
+     int jSplit         = particles[iSplit].daughter;

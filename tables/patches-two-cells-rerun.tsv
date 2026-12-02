@@ -1,0 +1,17 @@
+# The two cells of grid D whose directions coincide only to rounding, 10,000 seeds each: unmodified outcome under Guard Malloc and outcome with each patch (reruns of the seeds that did not return)
+# source: CJ-6, header lines of runs/CJ-6/cj6s6.cmp.{guard.gcc,min.clang,min.gcc}.{p0,p1}.out
+# note: alarm: no return within the run's limit; fault/11: SIGSEGV under Guard Malloc; return/ok, return/false: what analyze() returned
+# note: side A and side B as given by the command of each comparison in runs/log.jsonl (tools/cj6_seedcmp.py A B)
+patch	compiler	cell	stage	unmodified_under_guard_malloc	patched	count	same_hash	hash_differs
+guards	g++	D-dirs-p0	rerun of the seeds that did not return	alarm	return/false	1	-	-
+guards	g++	D-dirs-p0	rerun of the seeds that did not return	return/ok	return/ok	1	1	0
+guards	g++	D-dirs-p1	rerun of the seeds that did not return	return/ok	return/ok	2	2	0
+minimal	clang	D-dirs-p0	rerun of the seeds that did not return	alarm	return/false	6	-	-
+minimal	clang	D-dirs-p1	rerun of the seeds that did not return	alarm	return/false	4	-	-
+minimal	clang	D-dirs-p1	rerun of the seeds that did not return	fault/11	return/false	1	-	-
+minimal	clang	D-dirs-p1	rerun of the seeds that did not return	return/ok	return/ok	2	2	0
+minimal	g++	D-dirs-p0	rerun of the seeds that did not return	alarm	return/false	5	-	-
+minimal	g++	D-dirs-p0	rerun of the seeds that did not return	return/ok	return/ok	1	1	0
+minimal	g++	D-dirs-p1	rerun of the seeds that did not return	alarm	return/false	3	-	-
+minimal	g++	D-dirs-p1	rerun of the seeds that did not return	fault/11	return/false	1	-	-
+minimal	g++	D-dirs-p1	rerun of the seeds that did not return	return/ok	return/ok	2	2	0

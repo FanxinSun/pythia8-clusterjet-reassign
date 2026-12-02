@@ -1,0 +1,9 @@
+# Releases whose ClusterJet code was read from the source text (not built)
+# source: CJ-2, runs/CJ-2/history.tsv
+# note: only 8.317 and 8.318 were built; the other rows are judged from the source text
+# note: the script looks for a function named reassign; 8.048 to 8.090 have none, so every column there reads "not found"
+# note: read by hand, 8.060 to 8.090 hold the same repair code, unguarded, not yet in a function named reassign (runs/CJ-2/history-byhand2.out); 8.048 to 8.053 have no ClusterJet (runs/CJ-2/history-byhand.out)
+first_tag	last_tag	tags	analysis_cc	iSplit_init	particles_iSplit	multiplicity_test	precluster_clears_jets
+pythia8040	pythia8041	2	no	not found	not found	not found	not found
+pythia8048	pythia8090	9	yes	not found	not found	not found	not found
+pythia8095	pythia8318	63	yes	yes	yes	no	no

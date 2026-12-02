@@ -1,0 +1,6 @@
+# build: minimal; command: ./mymain01 2; exit status: 0
+# standard output:
+case 2: ClusterJet("Lund", 1, 2, preclustering 1, reassignment 1).analyze(event, 0., 2.5, 4, 4)
+ PYTHIA Error in ClusterJet::reassign: failed to reconstruct as requested
+analyze returned false, size() = 0
+# standard error:

@@ -1,0 +1,25 @@
+# Runs of the listed events on builds of unmodified 8.318; Apple clang 15.0.0 and g++ 15.2.0, arm64 macOS 14.4
+# source: CJ-4 and CJ-5: runs/CJ-4/cj46-table.out; runs/CJ-5/cj5-table.out
+events	build	runs	outcome	count	source
+the 100 listed wrong-jet events	plain clang	-	bad-mult	100	CJ-4, runs/CJ-4/cj46-table.out
+the 100 listed wrong-jet events	plain g++	-	bad-mult	100	CJ-4, runs/CJ-4/cj46-table.out
+the 100 listed wrong-jet events	changed copy: list cleared at each attempt	-	ok	100	CJ-4, runs/CJ-4/cj46-table.out
+the 500 listed events that reach the read	plain clang	r1	time limit	500	CJ-5, runs/CJ-5/cj5-table.out, section T1
+the 500 listed events that reach the read	plain clang	r2	time limit	500	CJ-5, runs/CJ-5/cj5-table.out, section T1
+the 500 listed events that reach the read	plain clang	r3	time limit	500	CJ-5, runs/CJ-5/cj5-table.out, section T1
+the 500 listed events that reach the read	plain g++	r1	time limit	500	CJ-5, runs/CJ-5/cj5-table.out, section T1
+the 500 listed events that reach the read	plain g++	r2	time limit	500	CJ-5, runs/CJ-5/cj5-table.out, section T1
+the 500 listed events that reach the read	plain g++	r3	time limit	500	CJ-5, runs/CJ-5/cj5-table.out, section T1
+list 72	plain clang	-	time limit	100	CJ-5, runs/CJ-5/cj5-table.out, section T4
+list 72	sanitiser clang	-	time limit	100	CJ-5, runs/CJ-5/cj5-table.out, section T4
+list 72	sanitiser clang	-	none	-	CJ-5, runs/CJ-5/cj5-table.out, section T4
+list 72	sanitiser clang	-	none	-	CJ-5, runs/CJ-5/cj5-table.out, section T4
+list 71	sanitiser clang	-	sanitiser exit 99	100	CJ-5, runs/CJ-5/cj5-table.out, section T4
+list 71	sanitiser clang	-	heap-buffer-overflow@Analysis.cc:675	100	CJ-5, runs/CJ-5/cj5-table.out, section T4
+list 71	sanitiser clang	-	vector:1538 addition of unsigned offset to ADDR overflowed to ADDR	100	CJ-5, runs/CJ-5/cj5-table.out, section T4
+list bad	sanitiser clang	-	returned true	100	CJ-5, runs/CJ-5/cj5-table.out, section T4
+list bad	sanitiser clang	-	none	-	CJ-5, runs/CJ-5/cj5-table.out, section T4
+list bad	sanitiser clang	-	none	-	CJ-5, runs/CJ-5/cj5-table.out, section T4
+239678	sanitiser clang	-	ok	239678	CJ-5, runs/CJ-5/cj5-table.out, section T5
+the sweep events of T5	sanitiser clang	-	sanitiser reports	0	CJ-5, runs/CJ-5/cj5-table.out, section T6
+the sweep events of T5	sanitiser clang	-	sanitiser reports with a ClusterJet frame	0	CJ-5, runs/CJ-5/cj5-table.out, section T6

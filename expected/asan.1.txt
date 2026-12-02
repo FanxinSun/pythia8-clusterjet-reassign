@@ -1,0 +1,62 @@
+# build: asan; command: ./mymain01 1; ended by signal SIGABRT
+# standard output:
+case 1: ClusterJet("Lund", 1, 2, preclustering 1, reassignment 1).analyze(event, 0., 2.5, 4, 4)
+# standard error:
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:1437:10: runtime error: addition of unsigned offset to <addr> overflowed to <addr>
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/vector:1437:10 
+=================================================================
+==<pid>==ERROR: AddressSanitizer: heap-buffer-overflow on address <addr> at pc <addr> bp <addr> sp <addr>
+READ of size 4 at <addr> thread T0
+    #0 <addr> in Pythia8::ClusterJet::reassign() Analysis.cc:675
+    #1 <addr> in Pythia8::ClusterJet::analyze(Pythia8::Event const&, double, double, int, int) Analysis.cc:479
+    #2 <addr> in main mymain01.cc:82
+    #3 <addr>  (<unknown module>)
+
+<addr> is located 52 bytes before 704-byte region [<addr>,<addr>)
+allocated by thread T0 here:
+    #0 <addr> in _Znwm+0x74 (libclang_rt.asan_osx_dynamic.dylib:arm64e+0x4b6e4)
+    #1 <addr> in void* std::__1::__libcpp_operator_new[abi:ne190102]<unsigned long>(unsigned long) new:297
+    #2 <addr> in std::__1::__libcpp_allocate[abi:ne190102](unsigned long, unsigned long) new:321
+    #3 <addr> in std::__1::allocator<Pythia8::SingleClusterJet>::allocate[abi:ne190102](unsigned long) allocator.h:118
+    #4 <addr> in std::__1::__allocation_result<std::__1::allocator_traits<std::__1::allocator<Pythia8::SingleClusterJet>>::pointer> std::__1::__allocate_at_least[abi:ne190102]<std::__1::allocator<Pythia8::SingleClusterJet>>(std::__1::allocator<Pythia8::SingleClusterJet>&, unsigned long) allocate_at_least.h:41
+    #5 <addr> in std::__1::__split_buffer<Pythia8::SingleClusterJet, std::__1::allocator<Pythia8::SingleClusterJet>&>::__split_buffer(unsigned long, unsigned long, std::__1::allocator<Pythia8::SingleClusterJet>&) __split_buffer:353
+    #6 <addr> in std::__1::__split_buffer<Pythia8::SingleClusterJet, std::__1::allocator<Pythia8::SingleClusterJet>&>::__split_buffer(unsigned long, unsigned long, std::__1::allocator<Pythia8::SingleClusterJet>&) __split_buffer:349
+    #7 <addr> in Pythia8::SingleClusterJet* std::__1::vector<Pythia8::SingleClusterJet, std::__1::allocator<Pythia8::SingleClusterJet>>::__push_back_slow_path<Pythia8::SingleClusterJet>(Pythia8::SingleClusterJet&&) vector:1498
+    #8 <addr> in std::__1::vector<Pythia8::SingleClusterJet, std::__1::allocator<Pythia8::SingleClusterJet>>::push_back[abi:ne190102](Pythia8::SingleClusterJet&&) vector:1526
+    #9 <addr> in Pythia8::ClusterJet::analyze(Pythia8::Event const&, double, double, int, int) Analysis.cc:458
+    #10 <addr> in main mymain01.cc:82
+    #11 <addr>  (<unknown module>)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow Analysis.cc:675 in Pythia8::ClusterJet::reassign()
+Shadow bytes around the buggy address:
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=><addr>: fa fa fa fa fa fa fa fa fa[fa]fa fa fa fa fa fa
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  <addr>: 00 00 00 00 00 00 00 00 00 00 00 00 00 fc fc fc
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==<pid>==ABORTING

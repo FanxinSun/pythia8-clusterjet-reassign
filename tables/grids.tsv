@@ -1,0 +1,11 @@
+# Generic random events through ClusterJet on 8.318, classified by an instrumented copy (the probe); Apple clang 15.0.0, arm64 macOS 14.4
+# source: CJ-4, runs/CJ-4/cj4-tables.out, section '## Grids: cells, events and classes', lines 'A: ' to 'E: '
+# note: momentum bands in GeV: 1 [0.05, 0.3], 2 [0.3, 0.8], 3 [0.4, 1.2], 4 [1, 5], 5 [5, 45]; 20,000 events a cell in A, B, C, M; 10,000 per class and setting in D; 100,000 per energy in E
+# note: read_out_of_range: the probe stopped at Analysis.cc:675 with iSplit == -1; repair_loop: the state of the repair loop repeated; wrong_jets: a returned jet whose multiplicity is not the number of particles assigned to it
+grid	varies	call	cells	events	returned_jets	returned_false	read_out_of_range	repair_loop	wrong_jets	restarting	stale_cluster
+A	N in {2,3,4,5,6,8}; N+1 to N+12 particles; five momentum bands	Lund; preclustering on; reassignment on; analyze(event, 0.0, 2.5, N, N)	360	7200000	7149681	0	68	50251	0	1573782	1529771
+B	measure Lund, JADE, Durham; preclustering on, off; reassignment on, off; 5 to 16 particles; five bands	analyze(event, 0.0, 2.5, 4, 4)	720	14400000	13776086	0	485	3535	619894	1272040	1239788
+C	(yScale, pTscale) in {(0.01, 0), (0, 1.0), (0, 2.5)}; three measures; preclustering on, off; 4, 8, 16, 32 particles; bands 2, 4, 5	reassignment on; analyze(event, yScale, pTscale): nJetMin 1, nJetMax 0	216	4320000	4320000	0	0	0	0	306	0
+M	massSet 0, 1, 2, with charged pions (mass 0.13957 GeV); three measures; 7 to 12 particles; bands 2 and 4	N = 4; preclustering on; reassignment on	108	2160000	2152357	0	884	6759	0	99334	99277
+D	degenerate inputs, nine classes (collinear, along the axes, parallel to rounding, duplicated, zero momentum, split by 1e-3 to 1e-12 rad); preclustering on, off	Lund; reassignment on; N = 4	18	160002	126089	0	20427	13486	0	20001	20001
+E	e+e- -> hadrons from Pythia 8.318 at 10.6, 91.2, 200 GeV, settings of examples/main301.cc; three measures; preclustering on, off; reassignment on, off	(0.0, 2.5, 4, 4), (0.0, 2.5, 3, 3) and yScale = 0.01	108	10800000	10792796	96	0	15	7093	14208	14186

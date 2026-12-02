@@ -1,0 +1,9 @@
+# Sanitiser builds of each patched 8.318, Apple clang 15.0.0
+# source: CJ-6: runs/CJ-6/cj66s-summary.out, runs/CJ-6/cj6ns-summary.out, runs/CJ-6/cj66a-reports.out, runs/CJ-6/cj6na-reports.out
+# note: guards sweep: 12 cell rows in runs/CJ-6/cj66s-summary.out
+# note: minimal sweep: 12 cell rows in runs/CJ-6/cj6ns-summary.out
+patch	runs	events	stderr_files_with_a_report	nonempty_stderr_files	source
+guards	sweep of events that return	240000	0	0	runs/CJ-6/cj66s-summary.out
+guards	the events that reach the read	-	0	0	runs/CJ-6/cj66a-reports.out
+minimal	sweep of events that return	240000	0	0	runs/CJ-6/cj6ns-summary.out
+minimal	the events that reach the read	-	0	0	runs/CJ-6/cj6na-reports.out

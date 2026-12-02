@@ -1,0 +1,7 @@
+# Reassignment off: a stale cluster against the jet-sum check
+# source: CJ-4, runs/CJ-4/cj4-tables.out, section '## P5', lines 'B, pre=1:', 'B, pre=0:', 'E, pre=1:', 'E, pre=0:'
+grid	preclustering	cells	stale_and_check_fails	stale_and_check_passes	no_stale_and_check_passes	no_stale_and_check_fails
+B	1	180	619894	0	2980106	0
+B	0	180	0	0	3600000	0
+E	1	27	7093	0	2692883	0
+E	0	27	0	0	2699976	0

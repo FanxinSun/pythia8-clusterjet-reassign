@@ -1,0 +1,6 @@
+# Grid B, preclustering and reassignment on, bands 1 to 3: failing events per measure
+# source: CJ-4, runs/CJ-4/cj4-tables.out, section '## P4', lines 'Lund: ', 'JADE: ', 'Durham: '
+measure	cells	events	read_out_of_range	repair_loop
+Lund	36	720000	8	1332
+JADE	36	720000	250	1117
+Durham	36	720000	227	1086

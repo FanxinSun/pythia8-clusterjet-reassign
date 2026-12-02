@@ -1,0 +1,26 @@
+# The two cells of grid D whose directions coincide only to rounding, 10,000 seeds each: unmodified outcome under Guard Malloc and outcome with each patch (guards patch, first stage)
+# source: CJ-6, header lines of runs/CJ-6/cj6s5.guard.{clang,gcc}.{p0,p1}.out
+# note: alarm: no return within the run's limit; fault/11: SIGSEGV under Guard Malloc; return/ok, return/false: what analyze() returned
+# note: side A and side B as given by the command of each comparison in runs/log.jsonl (tools/cj6_seedcmp.py A B)
+patch	compiler	cell	stage	unmodified_under_guard_malloc	patched	count	same_hash	hash_differs
+guards	clang	D-dirs-p0	first	alarm	return/false	4646	-	-
+guards	clang	D-dirs-p0	first	alarm	return/ok	3669	-	-
+guards	clang	D-dirs-p0	first	fault/11	return/false	174	-	-
+guards	clang	D-dirs-p0	first	return/ok	return/false	2	-	-
+guards	clang	D-dirs-p0	first	return/ok	return/ok	1509	1490	19
+guards	clang	D-dirs-p1	first	alarm	return/false	1208	-	-
+guards	clang	D-dirs-p1	first	alarm	return/ok	3963	-	-
+guards	clang	D-dirs-p1	first	fault/11	return/false	251	-	-
+guards	clang	D-dirs-p1	first	return/ok	return/ok	4578	4553	25
+guards	g++	D-dirs-p0	first	alarm	alarm	1	-	-
+guards	g++	D-dirs-p0	first	alarm	return/false	4648	-	-
+guards	g++	D-dirs-p0	first	alarm	return/ok	3713	-	-
+guards	g++	D-dirs-p0	first	fault/11	return/false	158	-	-
+guards	g++	D-dirs-p0	first	return/ok	alarm	1	-	-
+guards	g++	D-dirs-p0	first	return/ok	return/false	1	-	-
+guards	g++	D-dirs-p0	first	return/ok	return/ok	1478	1463	15
+guards	g++	D-dirs-p1	first	alarm	return/false	1244	-	-
+guards	g++	D-dirs-p1	first	alarm	return/ok	3963	-	-
+guards	g++	D-dirs-p1	first	fault/11	return/false	255	-	-
+guards	g++	D-dirs-p1	first	return/ok	alarm	2	-	-
+guards	g++	D-dirs-p1	first	return/ok	return/ok	4536	4509	27

@@ -1,0 +1,5 @@
+# Grid A at N = 4: the guard patch against an independent copy of the class with the same two guards, written separately
+# source: CJ-6, row 'TOTAL-A, -, all' of build/out/CJ-6/cj65.cmp.out
+# note: side A: the class of the patched build; side B: the independent copy
+events	compared	same	hash_differs	both_false	only_patched	only_copy
+1200000	1200000	1198660	0	1340	0	0

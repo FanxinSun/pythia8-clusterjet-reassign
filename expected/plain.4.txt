@@ -1,0 +1,9 @@
+# build: plain; command: ./mymain01 4; exit status: 0
+# standard output:
+case 4: ClusterJet("Lund", 1, 2, preclustering 1, reassignment 1).analyze(event, 0., 2.5, 4, 4)
+analyze returned true, size() = 4
+jet 0: mult 2, px 30.006, py 0.812, pz 0.818, e 30.031
+jet 1: mult 2, px 1.314, py 20.028, pz 1.342, e 20.1177
+jet 2: mult 1, px 1.21, py 1.22, pz 12.03, e 12.1521
+jet 3: mult 2, px 1.406, py 1.432, pz 11.078, e 11.2595
+# standard error:

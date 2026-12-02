@@ -1,0 +1,20 @@
+# Three changes of the restart in precluster(), each on top of the guard patch, against unmodified 8.318; Apple clang 15.0.0
+# source: CJ-6: runs/CJ-6/cj69.sum.{a,b,c}.out, runs/CJ-6/cj69.sum.E.{a,b,c}.out, build/out/CJ-6/cj69.cmp.{a,b,c}.ref.{A,B,C,M,E}.out
+# note: (a) clears the list of clusters at the start of each attempt; (b) is (a) with a floor: restarts stop below 0.2 of the first preclustering scale; (c) is (a) with the fastest remaining particle always joining its own precluster, as in LUCLUS of JETSET 7.4
+# note: grids D and Z are left out
+variant	grid	events	restarting	compared	same	differs	unmodified_no_return
+a	A	7200000	1573782	7149681	5681911	1467770	50319
+a	B	14400000	1272040	14395980	13165417	1230563	4020
+a	C	4320000	306	4320000	4320000	0	0
+a	M	2160000	99334	2152357	2061651	90706	7643
+a	E	10800000	14208	10799985	10785748	14141	15
+b	A	7200000	1573782	7149681	5681313	1468368	50319
+b	B	14400000	1272040	14395980	13165384	1230596	4020
+b	C	4320000	306	4320000	4320000	0	0
+b	M	2160000	99334	2152357	2061651	90706	7643
+b	E	10800000	14208	10799985	10785748	14141	15
+c	A	7200000	1573782	7149681	5681911	1467770	50319
+c	B	14400000	1272040	14395980	13165417	1230563	4020
+c	C	4320000	306	4320000	4320000	0	0
+c	M	2160000	99334	2152357	2061651	90706	7643
+c	E	10800000	14208	10799985	10785748	14141	15

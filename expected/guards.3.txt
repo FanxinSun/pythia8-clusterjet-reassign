@@ -1,0 +1,10 @@
+# build: guards; command: ./mymain01 3; exit status: 0
+# standard output:
+case 3: ClusterJet("Lund", 1, 2, preclustering 1, reassignment 0).analyze(event, 0., 2.5, 4, 4)
+analyze returned true, size() = 4
+jet 0: mult 7, px -0.380697, py 0.0606602, pz -0.653502, e 1.04373
+jet 1: mult 7, px -0.380697, py 0.0606602, pz -0.653502, e 1.04373
+jet 2: mult 7, px -0.380697, py 0.0606602, pz -0.653502, e 1.04373
+jet 3: mult 7, px -0.380697, py 0.0606602, pz -0.653502, e 1.04373
+case 3: the jets are not the sums of their particles (jet 1: mult 7 but 0 particles assigned)
+# standard error:

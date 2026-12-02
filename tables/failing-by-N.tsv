@@ -1,0 +1,9 @@
+# Grid A: events that read out of range or loop, by the number of jets forced
+# source: CJ-4, runs/CJ-4/cj4-tables.out, line 'A, failing (71 + 72) by N: '
+N	events	failing
+2	1200000	19
+3	1200000	247
+4	1200000	1340
+5	1200000	4898
+6	1200000	11465
+8	1200000	32350

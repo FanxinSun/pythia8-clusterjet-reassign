@@ -1,0 +1,15 @@
+# Grid A: failing events by the number of particles n above N, all five bands together
+# source: CJ-4, runs/CJ-4/cj4-tables.out, section '## P3', blocks N=2 to N=8
+n-N	N=2	N=3	N=4	N=5	N=6	N=8	all
+1	0	0	0	0	0	0	0
+2	0	0	0	0	0	0	0
+3	17	208	1000	3243	6336	12510	23314
+4	2	31	274	1165	3130	8792	13394
+5	0	8	56	388	1364	5579	7395
+6	0	0	9	85	473	3139	3706
+7	0	0	1	14	132	1491	1638
+8	0	0	0	3	27	578	608
+9	0	0	0	0	3	200	203
+10	0	0	0	0	0	49	49
+11	0	0	0	0	0	9	9
+12	0	0	0	0	0	3	3
